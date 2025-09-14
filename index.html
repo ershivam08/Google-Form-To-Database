@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Custom Google Form Submit</title>
+  </head>
+  <body>
+    <h2>Contact Form</h2>
+
+    <form
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfYc0Ee1ZAQxIJS6aadWFuvs1CpMwQ6e2jfkKknDuZz0Vf4pg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+      onsubmit="submitted=true"
+    >
+      <label
+        >Name:
+        <input type="text" name="entry.1055260298" required /> </label
+      ><br /><br />
+
+      <label
+        >Email:
+        <input type="email" name="entry.849803746" required /> </label
+      ><br /><br />
+
+      <label
+        >Message:<br />
+        <textarea
+          name="entry.94009544"
+          rows="4"
+          cols="40"
+          required
+        ></textarea></label
+      ><br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Hidden iframe to prevent Google redirect -->
+    <iframe
+      name="hidden_iframe"
+      style="display: none"
+      onload="if(submitted) alert('Form submitted successfully!');"
+    ></iframe>
+
+    <script>
+      var submitted = false;
+    </script>
+  </body>
+</html>
